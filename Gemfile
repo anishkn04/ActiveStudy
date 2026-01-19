@@ -66,8 +66,12 @@ end
 gem "devise", "~> 4.9"
 gem "pundit", "~> 2.5"
 
-gem "omniauth-google", "~> 1.0"
 
 gem "omniauth-rails_csrf_protection", "~> 0.1.2"
 
 gem "omniauth", "~> 1.4"
+
+gem "redis", "~> 5.4"
+
+
+gem "omniauth-google-oauth2", "~> 0.7.0"
