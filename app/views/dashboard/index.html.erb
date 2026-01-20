@@ -1,0 +1,7 @@
+<div>
+  <% if current_user %>
+  <%= button_to "Logout", destroy_user_session_path, method: :delete %>
+  <% else %>
+  <%= button_to "Login", new_user_session_path, method: :get %>
+  <% end %>
+</div>
