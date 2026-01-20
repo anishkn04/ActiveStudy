@@ -448,6 +448,7 @@ DEPENDENCIES
   pundit (~> 2.5)
   rails (~> 8.1.2)
   redis (~> 5.4)
+  rubocop
   rubocop-rails-omakase
   solid_cable
   solid_cache
