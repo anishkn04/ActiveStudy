@@ -1,0 +1,13 @@
+<nav class="w-screen h-20 p-4 px-8 flex justify-between items-center">
+  <a href="/" class="h-full">
+    <img src="/ActiveStudy_flat.png" alt="ActiveStudy Logo" class="h-full">
+  </a>
+  <div class="flex items-center gap-2">
+    <% if current_user %>
+      <%= current_user.username %>
+      <%= button_to "Logout", destroy_user_session_path, method: :delete, class: "button-base button-primary"%>
+    <% else %>
+      <%= button_to "Login", new_user_session_path, method: :get, class: "button-base button-primary" %>
+    <% end %>
+  </div>
+</nav>

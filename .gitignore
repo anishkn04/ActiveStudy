@@ -39,3 +39,5 @@
 
 .idea
 .idea/*
+
+node_modules/
