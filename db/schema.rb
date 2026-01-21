@@ -10,9 +10,22 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_21_173646) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_21_182436) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "activity_summaries", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "period_end", null: false
+    t.datetime "period_start", null: false
+    t.boolean "read", default: false
+    t.jsonb "summary_data", default: {}
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["user_id", "created_at"], name: "index_activity_summaries_on_user_id_and_created_at"
+    t.index ["user_id", "read"], name: "index_activity_summaries_on_user_id_and_read"
+    t.index ["user_id"], name: "index_activity_summaries_on_user_id"
+  end
 
   create_table "memberships", force: :cascade do |t|
     t.datetime "created_at", null: false
@@ -23,6 +36,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_21_173646) do
     t.index ["study_group_id"], name: "index_memberships_on_study_group_id"
     t.index ["user_id", "study_group_id"], name: "index_memberships_on_user_id_and_study_group_id", unique: true
     t.index ["user_id"], name: "index_memberships_on_user_id"
+  end
+
+  create_table "messages", force: :cascade do |t|
+    t.text "content", null: false
+    t.datetime "created_at", null: false
+    t.bigint "topic_id", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["topic_id", "created_at"], name: "index_messages_on_topic_id_and_created_at"
+    t.index ["topic_id"], name: "index_messages_on_topic_id"
+    t.index ["user_id"], name: "index_messages_on_user_id"
   end
 
   create_table "study_groups", force: :cascade do |t|
@@ -70,8 +94,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_21_173646) do
     t.index ["username"], name: "index_users_on_username", unique: true
   end
 
+  add_foreign_key "activity_summaries", "users"
   add_foreign_key "memberships", "study_groups"
   add_foreign_key "memberships", "users"
+  add_foreign_key "messages", "topics"
+  add_foreign_key "messages", "users"
   add_foreign_key "study_groups", "users", column: "owner_id"
   add_foreign_key "topics", "study_groups"
   add_foreign_key "topics", "users", column: "created_by_id"
