@@ -11,10 +11,10 @@ class ActivitySummary < ApplicationRecord
   end
 
   def total_activity
-    summary_data['total_activity'] || 0
+    summary_data["total_activity"] || 0
   end
 
   def groups_summary
-    summary_data['groups_summary'] || []
+    summary_data["groups_summary"] || []
   end
 end
