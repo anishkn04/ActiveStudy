@@ -2,9 +2,18 @@
   <a href="/" class="h-full">
     <img src="/ActiveStudy_flat.png" alt="ActiveStudy Logo" class="h-full">
   </a>
-  <div>
-    <%= link_to "Explore Groups", study_groups_path, class: "text-(--active-red) button-outline" %>
+
+  <div class="flex items-center gap-8 text-sm">
+    <%= link_to "Joined Study Groups",
+                dashboard_index_path,
+                class: nav_link_classes(dashboard_index_path, active_paths: [root_path])
+    %>
+    <%= link_to "Explore Study Groups",
+                study_groups_path,
+                class: nav_link_classes(study_groups_path)
+    %>
   </div>
+
   <div class="flex items-center gap-2">
     <% if current_user %>
       <div class="relative group h-11 border-2 border-(--active-red) aspect-square
