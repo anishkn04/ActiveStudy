@@ -10,6 +10,6 @@ class CreateTopics < ActiveRecord::Migration[8.1]
       t.timestamps
     end
 
-    add_index :topics, [:study_group_id, :position]
+    add_index :topics, [ :study_group_id, :position ]
   end
 end

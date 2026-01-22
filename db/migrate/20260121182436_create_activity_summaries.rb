@@ -10,7 +10,7 @@ class CreateActivitySummaries < ActiveRecord::Migration[8.1]
       t.timestamps
     end
 
-    add_index :activity_summaries, [:user_id, :created_at]
-    add_index :activity_summaries, [:user_id, :read]
+    add_index :activity_summaries, [ :user_id, :created_at ]
+    add_index :activity_summaries, [ :user_id, :read ]
   end
 end
