@@ -22,9 +22,11 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <main class="container min-w-screen min-h-screen flex flex-col">
+  <body class="min-w-screen min-h-screen flex flex-col">
+  <%= render "shared/navbar" unless devise_controller? %>
+  <main class="flex flex-col flex-1 w-screen p-4">
       <%= yield %>
     </main>
+  <%= render "shared/footer" %>
   </body>
 </html>

@@ -2,6 +2,9 @@
   <a href="/" class="h-full">
     <img src="/ActiveStudy_flat.png" alt="ActiveStudy Logo" class="h-full">
   </a>
+  <div>
+    <%= link_to "Explore Groups", study_groups_path, class: "text-(--active-red) button-outline" %>
+  </div>
   <div class="flex items-center gap-2">
     <% if current_user %>
       <div class="relative group h-11 border-2 border-(--active-red) aspect-square
