@@ -20,53 +20,8 @@
         </div>
       <% end %>
 
-      <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "mt-8 space-y-6" }) do |f| %>
-        <%= render "devise/shared/error_messages", resource: resource %>
-
-        <div class="space-y-4">
-          <!-- Email Field -->
-          <div>
-            <%= f.label :email, class: "block text-sm font-medium text-gray-700 mb-1" %>
-            <%= f.email_field :email, autofocus: true, autocomplete: "email",
-                class: "appearance-none block w-full px-3 py-3 border border-gray-300 rounded-lg placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-(--active-red) focus:border-transparent transition duration-150",
-                placeholder: "Enter your email" %>
-          </div>
-
-          <!-- Username Field -->
-          <div>
-            <%= f.label :username, class: "block text-sm font-medium text-gray-700 mb-1" %>
-            <%= f.text_field :username, autocomplete: "username",
-                class: "appearance-none block w-full px-3 py-3 border border-gray-300 rounded-lg placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-(--active-red) focus:border-transparent transition duration-150",
-                placeholder: "Choose a username" %>
-          </div>
-
-          <!-- Password Field -->
-          <div>
-            <%= f.label :password, class: "block text-sm font-medium text-gray-700 mb-1" do %>
-              Password
-              <% if @minimum_password_length %>
-                <span class="text-xs text-gray-500 font-normal">(<%= @minimum_password_length %> characters minimum)</span>
-              <% end %>
-            <% end %>
-            <%= f.password_field :password, autocomplete: "new-password",
-                class: "appearance-none block w-full px-3 py-3 border border-gray-300 rounded-lg placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-(--active-red) focus:border-transparent transition duration-150",
-                placeholder: "Create a password" %>
-          </div>
-
-          <!-- Password Confirmation Field -->
-          <div>
-            <%= f.label :password_confirmation, "Confirm password", class: "block text-sm font-medium text-gray-700 mb-1" %>
-            <%= f.password_field :password_confirmation, autocomplete: "new-password",
-                class: "appearance-none block w-full px-3 py-3 border border-gray-300 rounded-lg placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-(--active-red) focus:border-transparent transition duration-150",
-                placeholder: "Confirm your password" %>
-          </div>
-        </div>
-
-        <!-- Submit Button -->
-        <div>
-          <%= f.submit "Sign up", class: "w-full button-base button-primary transition duration-150 cursor-pointer" %>
-        </div>
-      <% end %>
+      <% action = :post %>
+      <%= render "form", action: action %>
 
       <!-- Divider -->
       <div class="relative my-6">
