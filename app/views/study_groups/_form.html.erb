@@ -1,0 +1,51 @@
+<%= form_with(model: @study_group, local: true) do |form| %>
+  <% if @study_group.errors.any? %>
+    <div class="mb-6 bg-red-50 border-2 border-red-200 rounded-lg p-4">
+      <h2 class="text-lg font-semibold text-red-800 mb-3">
+        <%= pluralize(@study_group.errors.count, "error") %> prohibited this study group from being saved:
+      </h2>
+      <ul class="space-y-2">
+        <% @study_group.errors.full_messages.each do |message| %>
+          <li class="text-red-700"><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="space-y-4">
+    <!-- Name Field -->
+    <div>
+      <%= form.label :name, class: "block text-sm font-semibold text-gray-900 mb-2" %>
+      <%= form.text_field :name,
+          class: "w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-[var(--active-red)] transition-colors",
+          placeholder: "Enter study group name" %>
+    </div>
+
+    <!-- Description Field -->
+    <div>
+      <%= form.label :description, class: "block text-sm font-semibold text-gray-900 mb-2" %>
+      <%= form.text_area :description,
+          class: "w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-[var(--active-red)] transition-colors resize-none",
+          rows: 4,
+          placeholder: "Describe your study group (optional)" %>
+      <p class="text-xs text-gray-600 mt-1">Max 500 characters</p>
+    </div>
+
+    <!-- Public/Private Toggle -->
+    <div>
+      <label class="flex items-center gap-3 cursor-pointer">
+        <%= form.check_box :is_public,
+            { class: "w-4 h-4 rounded cursor-pointer accent-[var(--active-red)]" } %>
+        <span class="text-sm font-semibold text-gray-900">Make this study group public</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Form Actions -->
+  <div class="flex gap-3 mt-8">
+    <%= form.submit class: "button-base button-primary" %>
+    <%= link_to "Cancel",
+        @study_group.persisted? ? @study_group : study_groups_path,
+        class: "button-base button-outline" %>
+  </div>
+<% end %>

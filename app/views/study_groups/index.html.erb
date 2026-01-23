@@ -1,0 +1,30 @@
+<div class="w-[90%] mx-auto px-4 py-6">
+  <!-- Header Section -->
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-900 mb-2">Explore Study Groups</h1>
+    <p class="text-gray-600">Discover and join study groups that match your interests</p>
+  </div>
+  <%
+    unjoined_study_groups = @study_groups.reject do |study_group|
+      current_user.member_of?(study_group)
+    end
+  %>
+  <!-- Study Groups Grid -->
+  <div class="flex flex-col gap-4" >
+  <% if unjoined_study_groups.any? %>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <% @study_groups.each do |study_group| %>
+        <%= render study_group %>
+      <% end %>
+    </div>
+    <%= link_to "Create Study Group", new_study_group_path, class: "button-base button-outline" %>
+  <% else %>
+    <!-- Empty State -->
+    <div class="bg-white rounded-2xl shadow-xl p-12 text-center">
+      <h3 class="text-xl font-semibold text-gray-900 mb-2">No groups to explore!</h3>
+      <p class="text-gray-600 mb-6">Let's wait for others to create awesome study groups.</p>
+      <%= link_to "Create Study Group", new_study_group_path, class: "button-base button-primary" %>
+    </div>
+  <% end %>
+  </div>
+</div>

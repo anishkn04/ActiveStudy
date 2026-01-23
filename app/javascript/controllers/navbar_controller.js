@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-    connect(){
-        console.log("Navbar controller", this.element)
+    edit(){
+        console.log("You tried to edit!")
     }
 }
