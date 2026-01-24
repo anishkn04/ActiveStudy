@@ -3,10 +3,8 @@ Rails.application.routes.draw do
   devise_for :users, controllers: { registrations: "users/registrations", sessions: "users/sessions", omniauth_callbacks: "users/omniauth_callbacks"  }
 
   resources :study_groups do
-    member do
-      post "join", to: "memberships#create"
-      delete "leave", to: "memberships#destroy"
-    end
+    resources :memberships, only: [:create, :destroy]
+    resources :topics
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

@@ -1,0 +1,17 @@
+<div class="w-[90%] mx-auto px-4 py-6">
+  <!-- Breadcrumb Navigation -->
+  <div class="mb-4">
+    <%= link_to @study_group.name, study_group_path(@study_group), class: "text-gray-600 hover:text-gray-900 text-sm" %>
+    <span class="text-gray-400 mx-2">/</span>
+    <%= link_to @topic.title, study_group_topic_path(@study_group, @topic), class: "text-gray-600 hover:text-gray-900 text-sm" %>
+    <span class="text-gray-400 mx-2">/</span>
+    <span class="text-gray-900 text-sm font-medium">Edit</span>
+  </div>
+
+  <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-xl p-6">
+    <h1 class="text-3xl font-bold text-gray-900 mb-2">Edit Topic</h1>
+    <p class="text-gray-600 mb-8">Update the topic title or description.</p>
+
+    <%= render "form" %>
+  </div>
+</div>
