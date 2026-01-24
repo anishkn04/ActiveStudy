@@ -274,7 +274,7 @@ Devise.setup do |config|
   config.omniauth :google_oauth2,
                   Rails.application.credentials.google[:app_id],
                   Rails.application.credentials.google[:app_secret],
-                  {}
+                  skip_jwt: true
 
 
   # ==> Warden configuration

@@ -4,14 +4,9 @@
     <h1 class="text-3xl font-bold text-gray-900 mb-2">Explore Study Groups</h1>
     <p class="text-gray-600">Discover and join study groups that match your interests</p>
   </div>
-  <%
-    unjoined_study_groups = @study_groups.reject do |study_group|
-      current_user.member_of?(study_group)
-    end
-  %>
   <!-- Study Groups Grid -->
   <div class="flex flex-col gap-4" >
-  <% if unjoined_study_groups.any? %>
+  <% if @study_groups.any? %>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       <% @study_groups.each do |study_group| %>
         <%= render study_group %>

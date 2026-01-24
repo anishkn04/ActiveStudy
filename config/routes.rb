@@ -4,8 +4,8 @@ Rails.application.routes.draw do
 
   resources :study_groups do
     member do
-      post "join"
-      delete "leave"
+      post "join", to: "memberships#create"
+      delete "leave", to: "memberships#destroy"
     end
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
