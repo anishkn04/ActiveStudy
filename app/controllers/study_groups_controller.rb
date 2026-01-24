@@ -1,11 +1,9 @@
 class StudyGroupsController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_study_group, only: [ :show, :edit, :update, :destroy ]
+  before_action :set_study_group, only: [:show, :edit, :update, :destroy]
 
   def index
-    @study_groups = StudyGroup.public_groups.or(
-      StudyGroup.where(id: current_user.study_groups.select(:id))
-    ).distinct.order(created_at: :desc)
+    @study_groups = StudyGroup.public_groups.where.not(id: current_user.study_groups.select(:id)).distinct.order(created_at: :desc)
   end
 
   def show
@@ -19,7 +17,6 @@ class StudyGroupsController < ApplicationController
 
   def create
     @study_group = current_user.owned_groups.build(study_group_params)
-
     if @study_group.save
       redirect_to @study_group, notice: "Study group created successfully!"
     else
@@ -53,7 +50,7 @@ class StudyGroupsController < ApplicationController
   end
 
   def study_group_params
-    params.expect(study_group: [ :name, :description, :is_public ])
+    params.expect(study_group: [:name, :description, :is_public])
   end
 
   def authorize_member!
