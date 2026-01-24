@@ -31,8 +31,10 @@
     <%= link_to study_group, class: "button-base button-outline flex-1 text-center" do %>
       <span>View</span>
     <% end %>
-    <%= link_to join_study_group_path(study_group), data: {turbo_method: :post}, class: "button-base button-primary flex-1 text-center" do %>
-      <span>Join</span>
+    <% unless current_user.member_of?(study_group) %>
+      <%= link_to study_group_memberships_path(study_group), data: {turbo_method: :post}, class: "button-base button-primary flex-1 text-center" do %>
+        <span>Join</span>
+      <% end %>
     <% end %>
   </div>
 </div>

@@ -31,15 +31,16 @@
         </div>
       <% else %>
         <% if current_user.member_of?(@study_group) %>
+          <% membership = current_user.memberships.find_by(study_group: @study_group) %>
           <%= button_to "Leave Group",
-                        leave_study_group_path,
+                        study_group_membership_path(@study_group, membership),
                         method: :delete,
                         data: { turbo_confirm: "Are you sure you want to leave this study group?" },
                         class: "button-base button-outline"
           %>
         <% else %>
           <%= button_to "Join Group",
-                        join_study_group_path,
+                        study_group_memberships_path(@study_group),
                         method: :post,
                         class: "button-base button-primary"
           %>
@@ -67,15 +68,15 @@
   <div class="bg-white rounded-2xl shadow-xl p-6">
     <div class="flex justify-between items-center mb-6">
       <h2 class="text-2xl font-bold text-gray-900">Topics</h2>
-      <% if current_user.member_of?(@study_group) %>
-        <%= link_to "New Topic", "#", class: "button-base button-primary" %>
+      <% if current_user.owner_or_admin_of?(@study_group) %>
+        <%= link_to "New Topic", new_study_group_topic_path(@study_group), class: "button-base button-primary" %>
       <% end %>
     </div>
 
     <% if @topics.any? %>
       <div class="space-y-3">
         <% @topics.each do |topic| %>
-          <div class="border-2 border-gray-200 hover:border-(--active-red) rounded-lg p-4 transition-colors duration-200">
+          <div class="border-2 border-gray-200 hover:border-red-500 rounded-lg p-4 transition-colors duration-200">
             <div class="flex justify-between items-start">
               <div class="flex-1">
                 <h3 class="text-lg font-semibold text-gray-900 mb-1"><%= topic.title %></h3>
@@ -89,7 +90,7 @@
                   <% end %>
                 </div>
               </div>
-              <%= link_to "View →", "#", class: "text-(--active-red) hover:text-(--active-red-hover) font-medium transition-colors" %>
+              <%= link_to "View", study_group_topic_path(@study_group, topic), class: "text-red-500 hover:text-red-600 font-medium transition-colors" %>
             </div>
           </div>
         <% end %>
@@ -97,9 +98,9 @@
     <% else %>
       <div class="text-center py-12">
         <h3 class="text-lg font-medium text-gray-900 mb-2">No topics yet</h3>
-        <p class="text-gray-600 mb-4">Be the first to start a discussion in this study group!</p>
-        <% if current_user.member_of?(@study_group) %>
-          <%= link_to "Create First Topic", "#", class: "button-base button-primary" %>
+        <p class="text-gray-600 mb-4">Be the first to start a discussion in this study group or wait for some to be created!</p>
+        <% if current_user.owner_or_admin_of?(@study_group) %>
+          <%= link_to "Create First Topic", new_study_group_topic_path(@study_group), class: "button-base button-primary" %>
         <% end %>
       </div>
     <% end %>

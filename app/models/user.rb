@@ -17,6 +17,12 @@ class User < ApplicationRecord
     memberships.exists?(study_group: study_group)
   end
 
+  def owner_or_admin_of?(study_group)
+    study_group.owner_id == id ||
+      study_group.memberships.exists?(user_id: id, role: 'admin')
+  end
+
+
   def role_in(study_group)
     memberships.find_by(study_group: study_group)&.role
   end
