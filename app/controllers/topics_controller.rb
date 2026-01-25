@@ -55,7 +55,7 @@ class TopicsController < ApplicationController
 
   def authorize_member!
     unless current_user.member_of?(@study_group)
-      redirect_to study_groups_path, alert: 'Members only'
+      redirect_to study_group_path(@study_group), alert: 'Members only'
     end
   end
 

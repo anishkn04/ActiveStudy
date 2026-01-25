@@ -24,9 +24,10 @@
 
   <body class="w-screen min-h-screen flex flex-col overflow-x-hidden">
   <%= render "shared/navbar" unless devise_controller? %>
+  <%= render "shared/flash" %>
   <main class="flex flex-col flex-1 w-full p-4">
       <%= yield %>
-    </main>
+  </main>
   <%= render "shared/footer" %>
   </body>
 </html>

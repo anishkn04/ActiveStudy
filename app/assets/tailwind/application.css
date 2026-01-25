@@ -39,3 +39,26 @@
     background-color: var(--active-red);
     color: #ffffff;
 }
+
+.flash-message {
+    animation: flash-notification 6s ease-in-out;
+}
+
+@keyframes flash-notification {
+    0% {
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+        transform: translateX(-50%);
+    }
+    80% {
+        opacity: 1;
+        transform: translateX(-50%);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(50%);
+    }
+}
+

@@ -7,19 +7,6 @@
         <p class="mt-2 text-sm text-gray-600">Enter your email to receive a new confirmation link</p>
       </div>
 
-      <!-- Flash Messages -->
-      <% if notice.present? %>
-        <div class="bg-green-50 border-l-4 border-green-400 p-4 rounded">
-          <p class="text-sm text-green-700"><%= notice %></p>
-        </div>
-      <% end %>
-
-      <% if alert.present? %>
-        <div class="bg-red-50 border-l-4 border-red-400 p-4 rounded">
-          <p class="text-sm text-red-700"><%= alert %></p>
-        </div>
-      <% end %>
-
       <%= form_for(resource, as: resource_name, url: confirmation_path(resource_name), html: { method: :post, class: "mt-8 space-y-6" }) do |f| %>
         <%= render "devise/shared/error_messages", resource: resource %>
 
