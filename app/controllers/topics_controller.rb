@@ -50,7 +50,7 @@ class TopicsController < ApplicationController
   end
 
   def topic_params
-    params.require(:topic).permit(:title, :description)
+    params.expect(topic: [ :title, :description ])
   end
 
   def authorize_member!
