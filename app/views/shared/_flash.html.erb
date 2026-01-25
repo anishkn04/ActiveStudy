@@ -1,7 +1,7 @@
 <% flash.each do |type, message| %>
   <% flash_div_class = type == 'notice' ? "bg-green-50 border-l-4 border-green-400 p-4 rounded" : "bg-red-50 border-l-4 border-red-400 p-4 rounded" %>
   <% flash_p_class = type == 'notice' ? "text-green-700" : "text-red-700" %>
-  <div data-controller="flash" data-flash-target="notification" data-action="animationend->flash#remove" class="absolute top-20 right-0 w-fit transition-all duration-500 transform translate-x-1/2 flash-message flex gap-2 items-center pr-2 <%= flash_div_class %>">
+  <div data-controller="flash" data-flash-target="notification" data-action="animationend->flash#remove" class="absolute top-20 right-0 w-fit transition-all duration-500 transform translate-x-1/2 flash-message flex gap-4 items-center pr-2 <%= flash_div_class %>">
     <p class="text-sm <%= flash_p_class %>"><%= message %></p>
     <div class="cursor-pointer" data-flash-target="notification" data-action="click->flash#remove">
       <img src="/cancel.svg" alt="x" class="w-5"></div>

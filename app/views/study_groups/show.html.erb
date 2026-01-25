@@ -30,7 +30,7 @@
                         class: "button-base button-primary" %>
         </div>
       <% else %>
-        <% if current_user.member_of?(@study_group) %>
+        <% if @is_a_member %>
           <% membership = current_user.memberships.find_by(study_group: @study_group) %>
           <%= button_to "Leave Group",
                         study_group_membership_path(@study_group, membership),
@@ -68,7 +68,7 @@
   <div class="bg-white rounded-2xl shadow-xl p-6">
     <div class="flex justify-between items-center mb-6">
       <h2 class="text-2xl font-bold text-gray-900">Topics</h2>
-      <% if current_user.owner_or_admin_of?(@study_group) %>
+      <% if @is_admin_or_owner %>
         <%= link_to "New Topic", new_study_group_topic_path(@study_group), class: "button-base button-primary" %>
       <% end %>
     </div>
@@ -77,20 +77,20 @@
       <div class="space-y-3">
         <% @topics.each do |topic| %>
           <div class="border-2 border-gray-200 hover:border-red-500 rounded-lg p-4 transition-colors duration-200">
-            <div class="flex justify-between items-start">
+            <div class="flex justify-between items-center">
               <div class="flex-1">
                 <h3 class="text-lg font-semibold text-gray-900 mb-1"><%= topic.title %></h3>
-                <div class="flex items-center gap-3 text-sm text-gray-600">
-                  <span>Started by <strong><%= topic.created_by.username %></strong></span>
-                  <span>•</span>
-                  <span><%= time_ago_in_words(topic.created_at) %> ago</span>
-                  <% if topic.messages.any? %>
-                    <span>•</span>
-                    <span><%= topic.messages.count %> <%= 'message'.pluralize(topic.messages.count) %></span>
-                  <% end %>
-                </div>
+                <% if @is_a_member %>
+                  <div class="flex items-center gap-3 text-sm text-gray-600">
+                    <span>Started by <strong><%= topic.created_by.username %></strong></span>
+                    <% if topic.messages.any? %>
+                      <span>•</span>
+                      <span><%= topic.messages.count %> <%= 'message'.pluralize(topic.messages.count) %></span>
+                    <% end %>
+                  </div>
+                <% end %>
               </div>
-              <%= link_to "View", study_group_topic_path(@study_group, topic), class: "text-red-500 hover:text-red-600 font-medium transition-colors" %>
+              <%= link_to "View", study_group_topic_path(@study_group, topic), class: "text-red-500 hover:text-red-600 font-medium transition-colors" if @is_a_member%>
             </div>
           </div>
         <% end %>
@@ -98,8 +98,9 @@
     <% else %>
       <div class="text-center py-12">
         <h3 class="text-lg font-medium text-gray-900 mb-2">No topics yet</h3>
-        <p class="text-gray-600 mb-4">Be the first to start a discussion in this study group or wait for some to be created!</p>
-        <% if current_user.owner_or_admin_of?(@study_group) %>
+        <p class="text-gray-600 mb-4">Be the first to start a discussion in this study group or wait for some to be
+          created!</p>
+        <% if @is_admin_or_owner %>
           <%= link_to "Create First Topic", new_study_group_topic_path(@study_group), class: "button-base button-primary" %>
         <% end %>
       </div>
