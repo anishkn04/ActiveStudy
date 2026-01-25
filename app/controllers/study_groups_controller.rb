@@ -7,8 +7,10 @@ class StudyGroupsController < ApplicationController
   end
 
   def show
-    authorize_member!
+    authorize_member_or_public!
     @topics = @study_group.topics.ordered
+    @is_a_member = current_user.member_of?(@study_group)
+    @is_admin_or_owner = current_user.owner_or_admin_of?(@study_group)
   end
 
   def new
@@ -53,7 +55,7 @@ class StudyGroupsController < ApplicationController
     params.expect(study_group: [:name, :description, :is_public])
   end
 
-  def authorize_member!
+  def authorize_member_or_public!
     unless @study_group.is_public || current_user.member_of?(@study_group)
       redirect_to study_groups_path, alert: "Access denied"
     end

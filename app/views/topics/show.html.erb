@@ -1,4 +1,4 @@
-<div class="w-[90%] mx-auto px-4 py-6">
+<div class="w-[90%] px-4 py-6 mx-auto">
   <!-- Breadcrumb Navigation -->
   <div class="mb-4">
     <%= link_to @study_group.name, study_group_path(@study_group), class: "text-gray-600 hover:text-gray-900 text-sm" %>
@@ -38,12 +38,32 @@
   </div>
 
   <!-- Discussion Section -->
-  <div class="bg-white rounded-2xl shadow-xl p-6">
-    <h2 class="text-2xl font-bold text-gray-900 mb-6">Discussion</h2>
+  <div class="bg-white rounded-2xl shadow-xl p-6" data-controller="chat" data-chat-topic-id-value="<%= @topic.id %>">
+    <h2 class="text-2xl font-bold text-gray-900">Discussion</h2>
 
     <!-- Messages will be added here later -->
-    <div class="text-center py-8 text-gray-500">
-      <p>Messages will appear here</p>
+    <div class="text-center text-gray-500 h-screen flex flex-col">
+      <div class="flex-1 overflow-y-auto p-6 space-y-4"
+           data-chat-target="messages"
+           id="messages">
+        <%= turbo_stream_from "topic_#{@topic.id}" %>
+
+        <%= render @messages %>
+      </div>
+
+      <div class="bg-white">
+        <%= form_with model: [@study_group, @topic, Message.new],
+                      data: { chat_target: "form", action: "turbo:submit-end->chat#clearInput" } do |f| %>
+          <div class="flex space-x-4">
+            <%= f.text_area :content,
+                            rows: 1,
+                            placeholder: "Type your message...",
+                            class: "flex-1 resize-none border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500",
+                            data: { chat_target: "input", action: "keydown->chat#handleKeydown" } %>
+            <%= f.submit "Send", class: "button-base button-primary" %>
+          </div>
+        <% end %>
+      </div>
     </div>
   </div>
 </div>
