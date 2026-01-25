@@ -43,7 +43,27 @@
 
     <!-- Messages will be added here later -->
     <div class="text-center py-8 text-gray-500">
-      <p>Messages will appear here</p>
+      <!-- Messages Container -->
+      <div class="flex-1 overflow-y-auto p-6 space-y-4"
+           data-chat-target="messages"
+           id="messages">
+        <%= turbo_stream_from "topic_#{@topic.id}" %>
+        <%= render @messages %>
+      </div>
+
+      <!-- Message Input -->
+      <div class="bg-white">
+        <%= form_with model: [@study_group, @topic, Message.new] do |f| %>
+          <div class="flex space-x-4">
+            <%= f.text_area :content,
+                            rows: 1,
+                            placeholder: "Type your message...",
+                            class: "flex-1 resize-none border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            %>
+            <%= f.submit "Send", class: "button-base button-primary" %>
+          </div>
+        <% end %>
+      </div>
     </div>
   </div>
 </div>
