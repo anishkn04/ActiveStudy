@@ -1,4 +1,4 @@
-<div class="w-[90%] px-4 py-6 mx-auto">
+<div class="w-full px-4">
   <!-- Breadcrumb Navigation -->
   <div class="mb-4">
     <%= link_to @study_group.name, study_group_path(@study_group), class: "text-gray-600 hover:text-gray-900 text-sm" %>
@@ -7,15 +7,10 @@
   </div>
 
   <!-- Topic Header Section -->
-  <div class="bg-white rounded-2xl shadow-xl p-6 mb-6">
-    <div class="flex justify-between items-start mb-4">
+  <div class="pt-6">
+    <div class="flex justify-between items-center pb-2">
       <div class="flex-1">
-        <h1 class="text-3xl font-bold text-gray-900 mb-2"><%= @topic.title %></h1>
-        <div class="flex items-center gap-2 text-sm text-gray-600">
-          <span>Created by <strong><%= @topic.created_by.username %></strong></span>
-          <span class="mx-2">•</span>
-          <span><%= @topic.created_at.strftime("%B %d, %Y") %></span>
-        </div>
+        <h1 class="text-3xl font-bold text-gray-900"><%= @topic.title %></h1>
       </div>
 
       <% if current_user.owner_or_admin_of?(@study_group) %>
@@ -38,11 +33,11 @@
   </div>
 
   <!-- Discussion Section -->
-  <div class="bg-white rounded-2xl shadow-xl p-6" data-controller="chat" data-chat-topic-id-value="<%= @topic.id %>">
-    <h2 class="text-2xl font-bold text-gray-900">Discussion</h2>
+  <div class="py-6 h-screen" data-controller="chat" data-chat-topic-id-value="<%= @topic.id %>">
+    <h2 class="text-2xl font-bold text-gray-900 border-b border-b-black">Discussion</h2>
 
     <!-- Messages will be added here later -->
-    <div class="text-center text-gray-500 h-screen flex flex-col">
+    <div class="text-center text-gray-500 h-full flex flex-col">
       <div class="flex-1 overflow-y-auto p-6 space-y-4"
            data-chat-target="messages"
            id="messages">
