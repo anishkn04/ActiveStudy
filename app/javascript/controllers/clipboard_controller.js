@@ -10,7 +10,8 @@ export default class extends Controller {
     }
 
     copy() {
-        navigator.clipboard.writeText(this.codeTarget.innerText)
+        console.log(window.name)
+        navigator.clipboard.writeText(window.location.origin + "/join/" + this.codeTarget.innerText)
         this.disclaimerTarget.innerText = "Copied!"
         this.disclaimerTarget.classList.remove("-left-8")
         this.disclaimerTarget.classList.add("left-8")
