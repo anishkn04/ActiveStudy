@@ -12,10 +12,10 @@ class MessagesController < ApplicationController
 
       respond_to do |format|
         format.turbo_stream
-        format.html { redirect_to [@study_group, @topic] }
+        format.html { redirect_to study_group_topic_path(@study_group, @topic) }
       end
     else
-      redirect_to [@study_group, @topic], alert: 'Could not send message'
+      redirect_to study_group_topic_path(@study_group, @topic), alert: 'Could not send message'
     end
   end
 
