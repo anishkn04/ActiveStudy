@@ -1,11 +1,12 @@
-<div class="flex items-start space-x-3" id="<%= dom_id(message) %>">
+<div data-controller="time" class="flex items-start space-x-3" id="<%= dom_id(message) %>">
   <div class="w-10 h-10 bg-white rounded-full border border-(--active-red) flex items-center justify-center text-(--active-red) font-semibold">
-    <%= message.user.username[0]. upcase %>
+    <%= message.user.username[0].upcase %>
   </div>
   <div class="flex-1">
     <div class="flex items-baseline space-x-2 justify-between">
       <span class="font-semibold"><%= message.user.username %></span>
-      <span class="text-xs text-gray-400"><%= message.created_at.strftime("%I:%M %p") %></span>
+      <span data-time-target="time" class="hidden"><%= message.created_at.iso8601 %></span>
+      <span data-time-target="convertedTime" class="text-xs text-gray-400"></span>
     </div>
     <p class="text-gray-700 mt-1 text-start"><%= message.content %></p>
   </div>

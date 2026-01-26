@@ -15,6 +15,7 @@ class TopicsController < ApplicationController
 
   def create
     @topic = @study_group.topics.build(topic_params)
+    @topic.files.attach(params[:files])
     @topic.created_by = current_user
 
     if @topic.save
@@ -50,7 +51,7 @@ class TopicsController < ApplicationController
   end
 
   def topic_params
-    params.expect(topic: [ :title, :description ])
+    params.expect(topic: [ :title, :description, files: [] ])
   end
 
   def authorize_member!
