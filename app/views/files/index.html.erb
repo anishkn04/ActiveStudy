@@ -6,16 +6,9 @@
                 class: "text-blue-600 hover:text-blue-800 text-sm mb-3 inline-block" %>
 
     <% if @topic.files.any? %>
-      <ul class="flex list-none gap-2 mt-2">
-        <% @topic.files.each do |file| %>
-          <li class="p-2 rounded border">
-            <%= link_to rails_blob_path(file, disposition: "attachment"), class: "flex gap-2" do %>
-              <%= file.filename %>
-              <img src="/download.svg" alt="Download" class="bg-(--active-red) rounded">
-            <% end %>
-          </li>
-        <% end %>
-      </ul>
+      <div class="mt-2">
+        <%= render "files/file_list", files: @topic.files %>
+      </div>
     <% else %>
       <p class="text-gray-500 italic">No files uploaded yet.</p>
     <% end %>

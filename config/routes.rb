@@ -8,6 +8,7 @@ Rails.application.routes.draw do
       resources :messages, only: [ :create ]
       resources :files, only: [ :index ]
     end
+    get 'files', to: 'files#study_group_files', as: :all_files
   end
 
   get 'join/:code', to: 'invites#show', as: :join_invite
