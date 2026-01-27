@@ -1,4 +1,61 @@
-<div>
-  <h1 class="font-bold text-4xl">Summaries#show</h1>
-  <p>Find me in app/views/summaries/show.html.erb</p>
+<div class="w-[90%] mx-auto px-4 py-6">
+  <%= link_to "← Back to Summaries", summaries_path, class: "text-blue-600 hover:text-blue-700 mb-4 inline-block" %>
+
+  <div class="bg-white shadow rounded-lg p-6">
+    <h1 class="text-2xl font-bold text-gray-900 mb-2">
+      Activity Summary
+    </h1>
+    <p class="text-gray-600 mb-6">
+      <%= @summary.period_start.strftime('%B %d') %> - <%= @summary.period_end.strftime('%B %d, %Y') %>
+    </p>
+
+    <!-- Summary Stats -->
+    <div class="grid grid-cols-1 md: grid-cols-3 gap-4 mb-8">
+      <div class="bg-blue-50 p-4 rounded-lg">
+        <p class="text-sm text-gray-600">Messages</p>
+        <p class="text-2xl font-bold text-blue-600"><%= @summary.summary_data['message_count'] %></p>
+      </div>
+      <div class="bg-green-50 p-4 rounded-lg">
+        <p class="text-sm text-gray-600">New Topics</p>
+        <p class="text-2xl font-bold text-green-600"><%= @summary.summary_data['new_topics'] %></p>
+      </div>
+      <div class="bg-purple-50 p-4 rounded-lg">
+        <p class="text-sm text-gray-600">New Members</p>
+        <p class="text-2xl font-bold text-purple-600"><%= @summary.summary_data['new_members'] %></p>
+      </div>
+    </div>
+
+    <!-- Groups Summary -->
+    <% if @summary.groups_summary.any? %>
+      <div class="mb-8">
+        <h2 class="text-xl font-semibold mb-4">Group Activity</h2>
+        <div class="space-y-4">
+          <% @summary.groups_summary.each do |group| %>
+            <div class="border rounded-lg p-4">
+              <h3 class="font-medium text-gray-900"><%= group['name'] %></h3>
+              <div class="mt-2 flex space-x-4 text-sm text-gray-600">
+                <span><%= group['new_messages'] %> messages</span>
+                <span><%= group['new_topics'] %> topics</span>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <!-- Top Contributors -->
+    <% if @summary.summary_data['top_contributors']&.any? %>
+      <div>
+        <h2 class="text-xl font-semibold mb-4">Top Contributors</h2>
+        <ul class="space-y-2">
+          <% @summary.summary_data['top_contributors'].each do |contributor| %>
+            <li class="flex items-center justify-between p-3 bg-gray-50 rounded">
+              <span class="font-medium"><%= contributor['name'] %></span>
+              <span class="text-gray-600"><%= contributor['count'] %> messages</span>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+  </div>
 </div>

@@ -25,7 +25,7 @@ class SummaryGeneratorService
   end
 
   def total_messages
-    @total_messages ||= base_messages
+    @total_messages ||= base_messages.count
   end
 
   def new_topics_count
@@ -43,12 +43,22 @@ class SummaryGeneratorService
   end
 
   def groups_summary
+    message_counts = Message.joins(:topic)
+                            .where(topics: { study_group_id: @user.study_groups.pluck(:id) })
+                            .where(created_at: @period_start..@period_end)
+                            .group('topics.study_group_id')
+                            .count
+
+    topic_counts = Topic.where(study_group_id: @user.study_groups.pluck(:id))
+                        .where(created_at: @period_start..@period_end)
+                        .group(:study_group_id)
+                        .count
     @user.study_groups.map do |group|
       {
         "id" => group.id,
         "name" => group.name,
-        "new_messages" => group.messages.where(created_at: @period_start..@period_end).count,
-        "new_topics" => group.topics.where(created_at: @period_start..@period_end).count
+        "new_messages" => message_counts[group.id] || 0,
+        "new_topics" => topic_counts[group.id] || 0
       }
     end
   end
@@ -56,16 +66,17 @@ class SummaryGeneratorService
   def top_contributors
     contributors = base_messages
                      .group(:user_id)
-                     .order("COUNT(*) DESC")
-                     .limit(5)
                      .count
+                     .sort_by { |_user_id, count| -count }
+                     .take(5)
+                     .to_h
 
     users = User.where(id: contributors.keys).index_by(&:id)
 
     contributors.map do |user_id, count|
       {
         "user_id" => user_id,
-        "name" => users[user_id]&.name,
+        "name" => users[user_id]&.username,
         "count" => count
       }
     end
