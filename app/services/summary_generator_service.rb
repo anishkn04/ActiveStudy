@@ -7,12 +7,12 @@ class SummaryGeneratorService
 
   def generate
     {
-      "total_activity" => 0,
-      "message_count" => 0,
-      "new_topics" => 0,
-      "new_members" => 0,
-      "group_summary" => 0,
-      "top_contributers" => 0
+      "total_activity" => total_messages + new_topics_count,
+      "message_count" => total_messages,
+      "new_topics" => new_topics_count,
+      "new_members" => new_members_count,
+      "group_summary" => groups_summary,
+      "top_contributers" => top_contributors
     }
   end
 
