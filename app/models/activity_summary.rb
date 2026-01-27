@@ -6,6 +6,11 @@ class ActivitySummary < ApplicationRecord
   scope :unread, -> { where(read: false) }
   scope :recent, -> { order(created_at: :desc) }
 
+
+  def read?
+    read
+  end
+
   def mark_as_read!
     update!(read: true)
   end
