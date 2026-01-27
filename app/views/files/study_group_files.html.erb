@@ -1,0 +1,20 @@
+<div class="w-[90%] mx-auto px-4 py-6">
+  <div class="bg-white rounded-2xl shadow-xl p-6">
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-3xl font-bold text-gray-900">All Files - <%= @study_group.name %></h1>
+      <%= link_to "Back to Study Group", study_group_path(@study_group), class: "button-base button-outline" %>
+    </div>
+
+    <% if @all_files.any? %>
+      <div class="mb-4">
+        <h2 class="text-xl font-semibold text-gray-900">All Files (<%= @all_files.size %>)</h2>
+      </div>
+      <%= render "files/file_list", files: @all_files %>
+    <% else %>
+      <div class="text-center py-12">
+        <h3 class="mt-2 text-lg font-medium text-gray-900">No files yet</h3>
+        <p class="mt-1 text-sm text-gray-500">No files have been uploaded to any topics in this study group.</p>
+      </div>
+    <% end %>
+  </div>
+</div>

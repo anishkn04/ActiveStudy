@@ -7,6 +7,10 @@ class TopicsController < ApplicationController
 
   def show
     @messages = @topic.messages.includes(:user).recent.last(50)
+
+    if turbo_frame_request_id == "files_or_desc_frame"
+      render partial: "description", locals: { topic: @topic }
+    end
   end
 
   def new
@@ -15,6 +19,7 @@ class TopicsController < ApplicationController
 
   def create
     @topic = @study_group.topics.build(topic_params)
+    @topic.files.attach(params[:files])
     @topic.created_by = current_user
 
     if @topic.save
@@ -50,7 +55,7 @@ class TopicsController < ApplicationController
   end
 
   def topic_params
-    params.expect(topic: [ :title, :description ])
+    params.expect(topic: [ :title, :description, files: [] ])
   end
 
   def authorize_member!
