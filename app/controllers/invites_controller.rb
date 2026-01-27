@@ -9,6 +9,6 @@ class InvitesController < ApplicationController
     end
     redirect_to @study_group, notice: "Successfully joined the group!"
   rescue ActiveRecord::RecordNotFound
-    redirect_to study_groups_path, alert: 'Invalid invite code'
+    redirect_to study_groups_path, alert: "Invalid invite code"
   end
 end

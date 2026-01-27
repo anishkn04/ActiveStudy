@@ -7,12 +7,12 @@ class SummaryGeneratorService
 
   def generate
     {
-      'total_activity' => 0,
-      'message_count' => 0,
-      'new_topics' => 0,
-      'new_members' => 0,
-      'group_summary' => 0,
-      'top_contributers' => 0
+      "total_activity" => 0,
+      "message_count" => 0,
+      "new_topics" => 0,
+      "new_members" => 0,
+      "group_summary" => 0,
+      "top_contributers" => 0
     }
   end
 
@@ -45,10 +45,10 @@ class SummaryGeneratorService
   def groups_summary
     @user.study_groups.map do |group|
       {
-        'id' => group.id,
-        'name' => group.name,
-        'new_messages' => group.messages.where(created_at: @period_start..@period_end).count,
-        'new_topics' => group.topics.where(created_at: @period_start..@period_end).count
+        "id" => group.id,
+        "name" => group.name,
+        "new_messages" => group.messages.where(created_at: @period_start..@period_end).count,
+        "new_topics" => group.topics.where(created_at: @period_start..@period_end).count
       }
     end
   end
@@ -56,7 +56,7 @@ class SummaryGeneratorService
   def top_contributors
     contributors = base_messages
                      .group(:user_id)
-                     .order('COUNT(*) DESC')
+                     .order("COUNT(*) DESC")
                      .limit(5)
                      .count
 
@@ -64,9 +64,9 @@ class SummaryGeneratorService
 
     contributors.map do |user_id, count|
       {
-        'user_id' => user_id,
-        'name' => users[user_id]&.name,
-        'count' => count
+        "user_id" => user_id,
+        "name" => users[user_id]&.name,
+        "count" => count
       }
     end
   end

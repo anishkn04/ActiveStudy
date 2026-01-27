@@ -1,9 +1,9 @@
 class TopicsController < ApplicationController
   before_action :authenticate_user!
   before_action :set_study_group
-  before_action :authorize_member!, only: [:show]
-  before_action :authorize_owner_or_admin!, only: [:new, :create, :edit, :update, :destroy]
-  before_action :set_topic, only: [:show, :edit, :update, :destroy]
+  before_action :authorize_member!, only: [ :show ]
+  before_action :authorize_owner_or_admin!, only: [ :new, :create, :edit, :update, :destroy ]
+  before_action :set_topic, only: [ :show, :edit, :update, :destroy ]
 
   def show
     @messages = @topic.messages.includes(:user).recent.last(50)
@@ -23,7 +23,7 @@ class TopicsController < ApplicationController
     @topic.created_by = current_user
 
     if @topic.save
-      redirect_to study_group_topic_path(@study_group, @topic), notice: 'Topic created!'
+      redirect_to study_group_topic_path(@study_group, @topic), notice: "Topic created!"
     else
       render :new, status: :unprocessable_entity
     end
@@ -33,7 +33,7 @@ class TopicsController < ApplicationController
 
   def update
     if @topic.update(topic_params)
-      redirect_to study_group_topic_path(@study_group, @topic), notice: 'Topic updated.'
+      redirect_to study_group_topic_path(@study_group, @topic), notice: "Topic updated."
     else
       render :edit, status: :unprocessable_entity
     end
@@ -41,7 +41,7 @@ class TopicsController < ApplicationController
 
   def destroy
     @topic.destroy
-    redirect_to @study_group, notice: 'Topic deleted.'
+    redirect_to @study_group, notice: "Topic deleted."
   end
 
   private
@@ -60,13 +60,13 @@ class TopicsController < ApplicationController
 
   def authorize_member!
     unless current_user.member_of?(@study_group)
-      redirect_to study_group_path(@study_group), alert: 'Members only'
+      redirect_to study_group_path(@study_group), alert: "Members only"
     end
   end
 
   def authorize_owner_or_admin!
-    unless @study_group.owner == current_user || current_user.role_in(@study_group) == 'admin'
-      redirect_to @study_group, alert: 'Only owners and admins can manage topics'
+    unless @study_group.owner == current_user || current_user.role_in(@study_group) == "admin"
+      redirect_to @study_group, alert: "Only owners and admins can manage topics"
     end
   end
 end

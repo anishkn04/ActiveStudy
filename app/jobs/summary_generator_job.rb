@@ -11,7 +11,7 @@ class SummaryGeneratorJob < ApplicationJob
                   .new(user, period_start, period_end)
                   .generate
 
-      next if summary['total_activity'].zero?
+      next if summary["total_activity"].zero?
 
       ActivitySummary.create!(
         user: user,

@@ -19,7 +19,7 @@ class User < ApplicationRecord
 
   def owner_or_admin_of?(study_group)
     study_group.owner_id == id ||
-      study_group.memberships.exists?(user_id: id, role: 'admin')
+      study_group.memberships.exists?(user_id: id, role: "admin")
   end
 
 
