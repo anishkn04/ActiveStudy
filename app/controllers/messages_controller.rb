@@ -15,7 +15,7 @@ class MessagesController < ApplicationController
         format.html { redirect_to study_group_topic_path(@study_group, @topic) }
       end
     else
-      redirect_to study_group_topic_path(@study_group, @topic), alert: 'Could not send message'
+      redirect_to study_group_topic_path(@study_group, @topic), alert: "Could not send message"
     end
   end
 
