@@ -78,3 +78,5 @@ gem "redis", "~> 5.4"
 gem "omniauth-google-oauth2", "~> 0.7.0"
 
 gem "sidekiq", "~> 7.3"
+
+gem "whenever", "~> 1.1", require: false

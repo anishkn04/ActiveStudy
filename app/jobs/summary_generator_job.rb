@@ -27,7 +27,7 @@ class SummaryGeneratorJob < ApplicationJob
   def calculate_period(period)
     case period
     when :daily
-      [ 1.day.ago.beginning_of_day, Time.current ]
+      [ 1.day.ago.beginning_of_day, 1.day.ago.end_of_day ]
     when :weekly
       [ 1.week.ago.beginning_of_week, 1.week.ago.end_of_week ]
     else
