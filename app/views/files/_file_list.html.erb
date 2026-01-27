@@ -1,10 +1,32 @@
-<ul class="flex flex-wrap gap-2 list-none">
+<div class="space-y-2">
   <% files.each do |file| %>
-    <li class="p-2 rounded border border-gray-300 hover:border-red-500 transition-colors bg-white shadow-sm">
-      <%= link_to rails_blob_path(file, disposition: "attachment"), class: "flex gap-2 items-center" do %>
-        <span class="text-sm font-medium text-gray-700"><%= file.filename %></span>
-        <img src="/download.svg" alt="Download" class="w-5 h-5">
+    <%
+      record = file.record
+      uploader = record.respond_to?(:user) ? record.user : record.created_by
+      uploaded_at = file.created_at
+    %>
+    <div class="flex items-center justify-between p-3 rounded-lg border border-gray-300 bg-white shadow-sm hover:border-red-500 transition-colors">
+      <div class="flex items-center gap-3 flex-1 min-w-0">
+        <img src="/attach.svg" alt="file" class="w-5 h-5 flex-shrink-0">
+        <div class="flex-1 min-w-0">
+          <%= link_to file.filename.to_s, rails_blob_path(file, disposition: "attachment"),
+                      class: "text-sm font-semibold text-gray-900 hover:text-blue-600 truncate block",
+                      target: "_blank" %>
+          <div class="flex items-center gap-3 text-xs text-gray-500 mt-1">
+            <span class="flex items-center gap-1">
+              <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+              </svg>
+              <%= uploader.username %>
+            </span>
+            <span><%= number_to_human_size(file.byte_size) %></span>
+            <span><%= uploaded_at.strftime("%b %d, %Y at %I:%M %p") %></span>
+          </div>
+        </div>
+      </div>
+      <%= link_to rails_blob_path(file, disposition: "attachment"), target: "_blank", class: "flex-shrink-0" do %>
+        <img src="/download.svg" alt="Download" class="w-5 h-5 hover:opacity-70">
       <% end %>
-    </li>
+    </div>
   <% end %>
-</ul>
+</div>

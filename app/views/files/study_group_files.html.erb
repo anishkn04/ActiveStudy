@@ -5,21 +5,11 @@
       <%= link_to "Back to Study Group", study_group_path(@study_group), class: "button-base button-outline" %>
     </div>
 
-    <% if @topics_with_files.any? %>
-      <div class="space-y-6">
-        <% @topics_with_files.each do |topic| %>
-          <div class="border-2 border-gray-200 rounded-lg p-4">
-            <div class="flex justify-between items-center mb-3">
-              <h2 class="text-xl font-semibold text-gray-900"><%= topic.title %></h2>
-              <%= link_to "View Topic", study_group_topic_path(@study_group, topic), class: "text-red-500 hover:text-red-600 font-medium transition-colors text-sm" %>
-            </div>
-
-            <% if topic.files.any? %>
-              <%= render "files/file_list", files: topic.files %>
-            <% end %>
-          </div>
-        <% end %>
+    <% if @all_files.any? %>
+      <div class="mb-4">
+        <h2 class="text-xl font-semibold text-gray-900">All Files (<%= @all_files.size %>)</h2>
       </div>
+      <%= render "files/file_list", files: @all_files %>
     <% else %>
       <div class="text-center py-12">
         <h3 class="mt-2 text-lg font-medium text-gray-900">No files yet</h3>

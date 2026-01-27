@@ -5,9 +5,24 @@
                 data: { turbo_frame: "files_or_desc_frame" },
                 class: "text-blue-600 hover:text-blue-800 text-sm mb-3 inline-block" %>
 
-    <% if @topic.files.any? %>
-      <div class="mt-2">
-        <%= render "files/file_list", files: @topic.files %>
+    <%
+      all_files = []
+
+      @topic.files.each do |file|
+        all_files << file
+      end
+
+      @messages_with_files.each do |message|
+        message.files.each do |file|
+          all_files << file
+        end
+      end
+    %>
+
+    <% if all_files.any? %>
+      <div class="mt-4">
+        <h3 class="text-lg font-semibold text-gray-900 mb-3">All Files (<%= all_files.size %>)</h3>
+        <%= render "files/file_list", files: all_files %>
       </div>
     <% else %>
       <p class="text-gray-500 italic">No files uploaded yet.</p>

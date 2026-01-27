@@ -4,10 +4,28 @@ class FilesController < ApplicationController
   before_action :authorize_member!
 
   def index
+    @messages_with_files = @topic.messages
+                                  .includes(:user, files_attachments: :blob)
+                                  .where.not(active_storage_attachments: { id: nil })
+                                  .recent
   end
 
   def study_group_files
-    @topics_with_files = @study_group.topics.includes(files_attachments: :blob).where.not(active_storage_attachments: { id: nil })
+    topics_with_topic_files = @study_group.topics.includes(files_attachments: :blob).where.not(active_storage_attachments: { id: nil })
+
+    @messages_with_files = Message.joins(:topic)
+                                  .where(topics: { study_group_id: @study_group.id })
+                                  .includes(:user, :topic, files_attachments: :blob)
+                                  .where.not(active_storage_attachments: { id: nil })
+                                  .recent
+
+    @all_files = []
+    topics_with_topic_files.each do |topic|
+      topic.files.each { |file| @all_files << file }
+    end
+    @messages_with_files.each do |message|
+      message.files.each { |file| @all_files << file }
+    end
   end
 
   private

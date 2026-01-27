@@ -8,6 +8,13 @@
       <span data-time-target="time" class="hidden"><%= message.created_at.iso8601 %></span>
       <span data-time-target="convertedTime" class="text-xs text-gray-400"></span>
     </div>
-    <p class="text-gray-700 mt-1 text-start"><%= message.content %></p>
+    <% if message.content.present? %>
+      <p class="text-gray-700 mt-1 text-start"><%= message.content %></p>
+    <% end %>
+    <% if message.files.attached? %>
+      <div class="mt-2">
+        <%= render "files/file_list", files: message.files %>
+      </div>
+    <% end %>
   </div>
 </div>
