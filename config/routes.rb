@@ -3,9 +3,10 @@ Rails.application.routes.draw do
   devise_for :users, controllers: { registrations: "users/registrations", sessions: "users/sessions", omniauth_callbacks: "users/omniauth_callbacks"  }
 
   resources :study_groups do
-    resources :memberships, only: [ :create, :destroy]
+    resources :memberships, only: [ :create, :destroy ]
     resources :topics do
       resources :messages, only: [ :create ]
+      resources :files, only: [ :index ]
     end
   end
 

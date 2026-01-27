@@ -7,6 +7,11 @@ class TopicsController < ApplicationController
 
   def show
     @messages = @topic.messages.includes(:user).recent.last(50)
+
+    # When the request is for the turbo frame, render just the description frame
+    if turbo_frame_request_id == "files_or_desc_frame"
+      render partial: "description", locals: { topic: @topic }
+    end
   end
 
   def new
