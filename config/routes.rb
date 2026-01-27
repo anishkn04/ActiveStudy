@@ -1,3 +1,5 @@
+require 'sidekiq/web'
+
 Rails.application.routes.draw do
   get "dashboard/index"
   devise_for :users, controllers: { registrations: "users/registrations", sessions: "users/sessions", omniauth_callbacks: "users/omniauth_callbacks"  }
@@ -12,6 +14,7 @@ Rails.application.routes.draw do
   end
 
   get 'join/:code', to: 'invites#show', as: :join_invite
+  resources :summaries, only: [:index, :show]
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
@@ -26,4 +29,5 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   root "dashboard#index"
   mount ActionCable.server => "/cable"
+  mount Sidekiq::Web => "/sidekiq"
 end
