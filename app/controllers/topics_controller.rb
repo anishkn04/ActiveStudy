@@ -52,6 +52,8 @@ class TopicsController < ApplicationController
 
   def set_topic
     @topic = @study_group.topics.find(params[:id])
+  rescue ActiveRecord::RecordNotFound
+    redirect_to @study_group, alert: "Topic does not exist!"
   end
 
   def topic_params

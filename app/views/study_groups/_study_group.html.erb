@@ -17,6 +17,9 @@
       <span data-clipboard-target="code" data-action="click->clipboard#copy mouseenter->clipboard#showInfo mouseleave->clipboard#hideInfo" class="inline-flex items-center cursor-pointer px-2.5 py-1 rounded-md bg-gray-100 text-xs font-mono font-medium text-gray-700">
         <%= study_group.invite_code %>
       </span>
+      <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-gray-100 text-xs font-mono font-medium text-gray-700">
+        <%= study_group.owner.username %>
+      </span>
       <span class="inline-flex items-center text-xs text-gray-500">
         <%= study_group.members.count %>
       </span>
