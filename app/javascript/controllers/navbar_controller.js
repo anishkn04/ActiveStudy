@@ -27,6 +27,27 @@ export default class extends Controller {
         this.mobileMenuTarget.classList.toggle("hidden")
     }
 
+    closeDesktopDropdown(event) {
+        event.stopPropagation()
+        if (this.hasDesktopDropdownTarget) {
+            this.desktopDropdownTarget.classList.add("hidden")
+        }
+    }
+
+    closeMobileDropdown(event) {
+        event.stopPropagation()
+        if (this.hasMobileDropdownTarget) {
+            this.mobileDropdownTarget.classList.add("hidden")
+        }
+    }
+
+    closeMobileMenu(event) {
+        event.stopPropagation()
+        if (this.hasMobileMenuTarget) {
+            this.mobileMenuTarget.classList.add("hidden")
+        }
+    }
+
     closeOnClickOutside(event) {
         if (!this.element.contains(event.target)) {
             if (this.hasDesktopDropdownTarget) {
