@@ -1,61 +1,94 @@
-<div class="w-[90%] mx-auto px-4 py-6">
-  <%= link_to "← Back to Summaries", summaries_path, class: "text-blue-600 hover:text-blue-700 mb-4 inline-block" %>
+<div class="max-w-5xl mx-auto px-4 py-8 sm:px-6">
+  <%# Navigation and Status Header %>
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+    <%= link_to summaries_path, class: "group flex items-center text-sm font-medium text-gray-500 hover:text-(--active-red) transition-colors" do %>
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-2 transform group-hover:-translate-x-1 transition-transform" height="16px" viewBox="0 -960 960 960" width="16px" fill="#364153"><path d="M624-96 240-480l384-384 68 68-316 316 316 316-68 68Z"/></svg>
+      Back to Summaries
+    <% end %>
 
-  <div class="bg-white shadow rounded-lg p-6">
-    <h1 class="text-2xl font-bold text-gray-900 mb-2">
-      Activity Summary
-    </h1>
-    <p class="text-gray-600 mb-6">
-      <%= @summary.period_start.strftime('%B %d') %> - <%= @summary.period_end.strftime('%B %d, %Y') %>
+    <% unless @summary.read %>
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 self-start sm:self-auto">
+        <span class="w-2 h-2 mr-1.5 bg-blue-500 rounded-full animate-pulse"></span>
+        New Summary
+    <% end %>
+    </span>
+  </div>
+
+  <header class="mb-10">
+    <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight">Activity Summary</h1>
+    <p class="text-lg text-gray-500 mt-1">
+      <%= @summary.period_start.strftime('%B %d') %> &mdash; <%= @summary.period_end.strftime('%B %d, %Y') %>
     </p>
+  </header>
 
-    <!-- Summary Stats -->
-    <div class="grid grid-cols-1 md: grid-cols-3 gap-4 mb-8">
-      <div class="bg-blue-50 p-4 rounded-lg">
-        <p class="text-sm text-gray-600">Messages</p>
-        <p class="text-2xl font-bold text-blue-600"><%= @summary.summary_data['message_count'] %></p>
-      </div>
-      <div class="bg-green-50 p-4 rounded-lg">
-        <p class="text-sm text-gray-600">New Topics</p>
-        <p class="text-2xl font-bold text-green-600"><%= @summary.summary_data['new_topics'] %></p>
-      </div>
-      <div class="bg-purple-50 p-4 rounded-lg">
-        <p class="text-sm text-gray-600">New Members</p>
-        <p class="text-2xl font-bold text-purple-600"><%= @summary.summary_data['new_members'] %></p>
+  <%# High-Level Stats Grid %>
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+    <%# Total Activity Card %>
+    <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+      <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Total Actions</p>
+      <p class="text-3xl font-bold text-gray-900 mt-1"><%= @summary.summary_data['total_activity'] || 0 %></p>
+    </div>
+
+    <%# Use standardized colors for metrics %>
+    <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+      <p class="text-xs font-semibold text-blue-500 uppercase tracking-wider">Messages</p>
+      <p class="text-3xl font-bold text-gray-900 mt-1"><%= @summary.summary_data['message_count'] %></p>
+    </div>
+
+    <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+      <p class="text-xs font-semibold text-green-500 uppercase tracking-wider">New Topics</p>
+      <p class="text-3xl font-bold text-gray-900 mt-1"><%= @summary.summary_data['new_topics'] %></p>
+    </div>
+
+    <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+      <p class="text-xs font-semibold text-purple-500 uppercase tracking-wider">New Members</p>
+      <p class="text-3xl font-bold text-gray-900 mt-1"><%= @summary.summary_data['new_members'] %></p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <div class="lg:col-span-2 space-y-6">
+      <h2 class="text-xl font-bold text-gray-900">Group Activity</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <% (@summary.summary_data['group_summary'] || []).each do |group| %>
+          <div class="bg-gray-50 rounded-xl p-5 border border-transparent hover:border-gray-200 transition-all">
+            <h3 class="font-bold text-gray-800 mb-3"><%= group['name'] %></h3>
+            <div class="flex items-center gap-4 text-sm text-gray-600">
+              <span class="flex items-center gap-1.5">
+                <svg class="w-4 h-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                <%= group['new_messages'] %>
+              </span>
+              <span class="flex items-center gap-1.5">
+                <svg class="w-4 h-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+                <%= group['new_topics'] %>
+              </span>
+            </div>
+          </div>
+        <% end %>
       </div>
     </div>
 
-    <!-- Groups Summary -->
-    <% if @summary.groups_summary.any? %>
-      <div class="mb-8">
-        <h2 class="text-xl font-semibold mb-4">Group Activity</h2>
-        <div class="space-y-4">
-          <% @summary.groups_summary.each do |group| %>
-            <div class="border rounded-lg p-4">
-              <h3 class="font-medium text-gray-900"><%= group['name'] %></h3>
-              <div class="mt-2 flex space-x-4 text-sm text-gray-600">
-                <span><%= group['new_messages'] %> messages</span>
-                <span><%= group['new_topics'] %> topics</span>
-              </div>
-            </div>
-          <% end %>
-        </div>
-      </div>
-    <% end %>
+    <%# Top Contributors Section (Sidebar style) %>
+    <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm h-fit">
+      <h2 class="text-lg font-bold text-gray-900 mb-6">Top Contributors</h2>
+      <div class="space-y-6">
+        <%# Handle the typo: check 'top_contributers' then 'top_contributors' %>
+        <% contributors = @summary.summary_data['top_contributers'] || @summary.summary_data['top_contributors'] || [] %>
+        <% total_msgs = @summary.summary_data['message_count'].to_f %>
 
-    <!-- Top Contributors -->
-    <% if @summary.summary_data['top_contributors']&.any? %>
-      <div>
-        <h2 class="text-xl font-semibold mb-4">Top Contributors</h2>
-        <ul class="space-y-2">
-          <% @summary.summary_data['top_contributors'].each do |contributor| %>
-            <li class="flex items-center justify-between p-3 bg-gray-50 rounded">
-              <span class="font-medium"><%= contributor['name'] %></span>
-              <span class="text-gray-600"><%= contributor['count'] %> messages</span>
-            </li>
-          <% end %>
-        </ul>
+        <% contributors.each do |contributor| %>
+          <% percentage = total_msgs > 0 ? (contributor['count'].to_f / total_msgs * 100).round : 0 %>
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-semibold text-gray-700"><%= contributor['name'] %></span>
+              <span class="text-xs font-medium text-gray-500"><%= contributor['count'] %> msgs</span>
+            </div>
+            <div class="w-full bg-gray-100 rounded-full h-1.5">
+              <div class="bg-blue-600 h-1.5 rounded-full" style="width: <%= percentage %>%"></div>
+            </div>
+          </div>
+        <% end %>
       </div>
-    <% end %>
+    </div>
   </div>
 </div>

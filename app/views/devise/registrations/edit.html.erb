@@ -32,7 +32,10 @@
 
       <!-- Navigation Links -->
       <div class="text-center space-y-3 pt-4">
-        <%= link_to "Back to dashboard", root_path, class: "text-(--active-red) hover:text-(--active-red-hover) font-medium transition-colors" %>
+        <%= link_to root_path, class: "text-(--active-red) hover:text-(--active-red-hover) font-medium transition-colors group flex" do %>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-2 transform group-hover:-translate-x-1 transition-transform" height="16px" viewBox="0 -960 960 960" width="16px" fill="#364153"><path d="M624-96 240-480l384-384 68 68-316 316 316 316-68 68Z"/></svg>
+          Back to Dashboard
+        <% end %>
       </div>
     </div>
   </div>

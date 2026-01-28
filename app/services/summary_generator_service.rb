@@ -46,7 +46,7 @@ class SummaryGeneratorService
     message_counts = Message.joins(:topic)
                             .where(topics: { study_group_id: @user.study_groups.pluck(:id) })
                             .where(created_at: @period_start..@period_end)
-                            .group('topics.study_group_id')
+                            .group("topics.study_group_id")
                             .count
 
     topic_counts = Topic.where(study_group_id: @user.study_groups.pluck(:id))
