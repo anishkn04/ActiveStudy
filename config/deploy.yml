@@ -49,6 +49,7 @@ env:
     # Set the database host. Use the IP of the database server or service name.
     # If the database is on the same host but different container, use its IP.
     # DB_HOST: 20.205.137.1
+    DB_HOST: active_study-db
 
     # Set number of processes dedicated to Solid Queue (default: 1)
     # JOB_CONCURRENCY: 3
@@ -100,7 +101,7 @@ ssh:
   user: azureuser
 
 # Use accessory services (secrets come from .kamal/secrets).
-#accessories:
+accessories:
   db:
     image: postgres:16
     host: activestudy-prod
@@ -109,6 +110,7 @@ ssh:
       clear:
         POSTGRES_USER: active_study
         POSTGRES_DB: active_study_production
+        DB_HOST: active_study-db
       secret:
         - ACTIVE_STUDY_DATABASE_PASSWORD
     directories:
