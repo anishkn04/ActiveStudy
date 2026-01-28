@@ -24,6 +24,10 @@ class MessagesController < ApplicationController
   def set_topic
     @study_group = StudyGroup.find(params[:study_group_id])
     @topic = @study_group.topics.find(params[:topic_id])
+  rescue ActiveRecord::RecordNotFound
+    redirect_to @study_group, alert: "Topic does not exist!"
+  rescue Exception
+    redirect_to root_path, alert: "Something went wrong!"
   end
 
   def message_params
