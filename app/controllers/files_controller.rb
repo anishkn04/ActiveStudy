@@ -33,10 +33,14 @@ class FilesController < ApplicationController
   def set_study_group_and_topic
     @study_group = StudyGroup.find(params[:study_group_id])
     @topic = Topic.find(params[:topic_id])
+  rescue ActiveRecord::RecordNotFound
+    redirect_to dashboard_index_path, alert: "Study Group or topic does not exist anymore!"
   end
 
   def set_study_group_only
     @study_group = StudyGroup.find(params[:study_group_id])
+  rescue ActiveRecord::RecordNotFound
+    redirect_to @study_group, alert: "Study Group does not exist anymore!"
   end
 
   def authorize_member!
