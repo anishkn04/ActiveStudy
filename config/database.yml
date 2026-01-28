@@ -90,7 +90,6 @@ production:
     database: active_study_production
     username: active_study
     password: <%= ENV["ACTIVE_STUDY_DATABASE_PASSWORD"] %>
-    host: <%= ENV["DB_HOST"] %>
   cache:
     <<: *primary_production
     database: active_study_production_cache

@@ -48,7 +48,7 @@ env:
 
     # Set the database host. Use the IP of the database server or service name.
     # If the database is on the same host but different container, use its IP.
-    DB_HOST: active_study-db
+    DB_HOST: 20.205.137.1
 
     # Set number of processes dedicated to Solid Queue (default: 1)
     # JOB_CONCURRENCY: 3
@@ -100,19 +100,19 @@ ssh:
   user: azureuser
 
 # Use accessory services (secrets come from .kamal/secrets).
-accessories:
-  db:
-    image: postgres:16
-    host: activestudy-prod
-    port: 5432
-    env:
-      clear:
-        POSTGRES_USER: active_study
-        POSTGRES_DB: active_study_production
-      secret:
-        - ACTIVE_STUDY_DATABASE_PASSWORD
-    directories:
-      - data:/var/lib/postgresql/data
+#accessories:
+#  db:
+#    image: postgres:16
+#    host: activestudy-prod
+#    port: 5432
+#    env:
+#      clear:
+#        POSTGRES_USER: active_study
+#        POSTGRES_DB: active_study_production
+#      secret:
+#        - POSTGRES_PASSWORD
+#    directories:
+#      - data:/var/lib/postgresql/data
 #   redis:
 #     image: valkey/valkey:8
 #     host: 192.168.0.2
