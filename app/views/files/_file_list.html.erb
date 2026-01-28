@@ -1,32 +1,41 @@
-<div class="space-y-2">
+<div class="space-y-3">
   <% files.each do |file| %>
     <%
       record = file.record
       uploader = record.respond_to?(:user) ? record.user : record.created_by
       uploaded_at = file.created_at
     %>
-    <div class="flex items-center justify-between p-3 rounded-lg border border-gray-300 bg-white shadow-sm hover:border-red-500 transition-colors">
-      <div class="flex items-center gap-3 flex-1 min-w-0">
-        <img src="/attach.svg" alt="file" class="w-5 h-5 flex-shrink-0">
-        <div class="flex-1 min-w-0">
-          <%= link_to file.filename.to_s, rails_blob_path(file, disposition: "attachment"),
-                      class: "text-sm font-semibold text-gray-900 hover:text-blue-600 truncate block",
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-lg border border-gray-300 bg-white shadow-sm hover:border-red-500 transition-colors gap-4">
+
+      <div class="flex items-start gap-3 min-w-0 grow">
+        <img src="/attach.svg" alt="file" class="w-5 h-5 mt-0.5 shrink-0">
+
+        <div class="min-w-0 flex-1">
+          <%= link_to file.filename.to_s, rails_blob_path(file, disposition: "inline"),
+                      class: "text-sm font-semibold text-gray-900 hover:text-blue-600 truncate block text-center",
                       target: "_blank" %>
-          <div class="flex items-center gap-3 text-xs text-gray-500 mt-1">
+
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs justify-center text-gray-500 mt-1">
             <span class="flex items-center gap-1">
-              <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
-              </svg>
-              <%= uploader.username %>
+              <span class="truncate max-w-25 sm:max-w-none"><%= uploader.username %></span>
             </span>
-            <span><%= number_to_human_size(file.byte_size) %></span>
-            <span><%= uploaded_at.strftime("%b %d, %Y at %I:%M %p") %></span>
+
+            <span class="before:content-['•'] before:mr-2 sm:before:hidden"><%= number_to_human_size(file.byte_size) %></span>
+
+            <span class="hidden xs:inline text-gray-400">
+              <%= uploaded_at.strftime("%b %d, %Y") %>
+            </span>
           </div>
         </div>
       </div>
-      <%= link_to rails_blob_path(file, disposition: "attachment"), target: "_blank", class: "flex-shrink-0" do %>
-        <img src="/download.svg" alt="Download" class="w-5 h-5 hover:opacity-70">
+
+      <%= link_to rails_blob_path(file, disposition: "attachment"),
+                  target: "_blank",
+                  class: "flex items-center justify-center gap-2 px-3 py-2 bg-gray-50 sm:bg-transparent rounded-md sm:rounded-none hover:bg-gray-600 hover:*:text-white transition-opacity group" do %>
+        <span class="text-xs font-medium text-gray-600 hover:text-white sm:hidden">Download</span>
+        <img src="/download.svg" alt="Download" class="w-5 h-5 group-hover:invert">
       <% end %>
+
     </div>
   <% end %>
 </div>

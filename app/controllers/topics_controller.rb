@@ -48,10 +48,14 @@ class TopicsController < ApplicationController
 
   def set_study_group
     @study_group = StudyGroup.find(params[:study_group_id])
+  rescue ActiveRecord::RecordNotFound
+    redirect_to dashboard_index_path, alert: "Study Group does not exist!"
   end
 
   def set_topic
     @topic = @study_group.topics.find(params[:id])
+  rescue ActiveRecord::RecordNotFound
+    redirect_to @study_group, alert: "Topic does not exist!"
   end
 
   def topic_params

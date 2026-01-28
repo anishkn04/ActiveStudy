@@ -49,6 +49,8 @@ class StudyGroupsController < ApplicationController
 
   def set_study_group
     @study_group = StudyGroup.find(params[:id])
+  rescue ActiveRecord::RecordNotFound
+    redirect_to study_groups_path, alert: "Study group does not exist!"
   end
 
   def study_group_params
