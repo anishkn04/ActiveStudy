@@ -7,7 +7,7 @@ image: active_study
 # Deploy to these servers.
 servers:
   web:
-    - localhost
+    - activestudy-prod
   # job:
   #   hosts:
   #     - 192.168.0.1
@@ -92,7 +92,7 @@ builder:
 
 # Use a different ssh user than root
 ssh:
-  user: anishkn
+  user: azureuser
 
 # Use accessory services (secrets come from .kamal/secrets).
 # accessories:
