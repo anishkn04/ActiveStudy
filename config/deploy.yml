@@ -20,9 +20,9 @@ servers:
 #
 # Don't use this when deploying to multiple web servers (then you have to terminate SSL at your load balancer).
 #
-#proxy:
-#  ssl: true
-#  host: as.anishkn.com.np
+proxy:
+  ssl: true
+  host: as.anishkn.com.np
 
 # Where you keep your container images.
 registry:
@@ -98,7 +98,7 @@ builder:
 
 # Use a different ssh user than root
 ssh:
-  user: anishkn
+  user: ubuntu
 
 # Use accessory services (secrets come from .kamal/secrets).
 accessories:

@@ -15,9 +15,12 @@ class MembershipsController < ApplicationController
   def destroy
     @membership = @study_group.memberships.find(params[:id])
 
-    if @membership.user == current_user || current_user.owner_or_admin_of?(@study_group)
+    if @membership.user == current_user
       @membership.destroy
       redirect_to study_groups_path, notice: "Successfully left the group!"
+    elsif current_user.owner_or_admin_of?(@study_group)
+      @membership.destroy
+      redirect_to study_group_path(@study_group), notice: "Member removed."
     else
       redirect_to @study_group, alert: "You don't have permission to do that!"
     end
