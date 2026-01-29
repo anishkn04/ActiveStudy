@@ -1,13 +1,13 @@
 class FilesController < ApplicationController
-  before_action :set_study_group_and_topic, only: [ :index ]
-  before_action :set_study_group_only, only: [ :study_group_files ]
+  before_action :set_study_group_and_topic, only: [:index]
+  before_action :set_study_group_only, only: [:study_group_files]
   before_action :authorize_member!
 
   def index
     @messages_with_files = @topic.messages
-                                  .includes(:user, files_attachments: :blob)
-                                  .where.not(active_storage_attachments: { id: nil })
-                                  .recent
+                                 .includes(:user, files_attachments: :blob)
+                                 .where.not(active_storage_attachments: { id: nil })
+                                 .recent
   end
 
   def study_group_files
@@ -40,7 +40,7 @@ class FilesController < ApplicationController
   def set_study_group_only
     @study_group = StudyGroup.find(params[:study_group_id])
   rescue ActiveRecord::RecordNotFound
-    redirect_to @study_group, alert: "Study Group does not exist anymore!"
+    redirect_to dashboard_index_path, alert: "Study Group does not exist anymore!"
   end
 
   def authorize_member!

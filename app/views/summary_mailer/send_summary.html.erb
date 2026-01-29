@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta content="text/html; charset=UTF-8" http-equiv="Content-Type" />
+  <style>
+    /* Basic CSS Reset */
+    body, h1, h2, h3, p, table, td, th {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #333;
+    }
+    .container {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #f9f9f9;
+    }
+    .header {
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #eee;
+    }
+    .header h1 {
+      font-size: 24px;
+      font-weight: bold;
+      color: #333;
+    }
+    .header p {
+      font-size: 14px;
+      color: #666;
+    }
+    .stats-grid {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 10px;
+      margin: 20px 0;
+    }
+    .stat-card {
+      background-color: #ffffff;
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px solid #eee;
+      text-align: left;
+      width: 48%; /* For a 2-column layout */
+    }
+    .stat-card p.label {
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: #999;
+    }
+    .stat-card p.value {
+      font-size: 28px;
+      font-weight: bold;
+      margin-top: 5px;
+    }
+    .section-title {
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 30px;
+      margin-bottom: 15px;
+    }
+    .group-summary-table, .contributors-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+    .group-summary-table td, .contributors-table td {
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+    }
+    .group-name {
+      font-weight: bold;
+    }
+    .contributor-name {
+      font-weight: bold;
+    }
+    .progress-bar-container {
+        width: 100%;
+        background-color: #e0e0e0;
+        border-radius: 4px;
+        height: 8px;
+    }
+    .progress-bar {
+        height: 8px;
+        background-color: #4a90e2;
+        border-radius: 4px;
+    }
+  </style>
+</head>
+<body style="background-color: #f0f2f5; padding: 20px;">
+  <table class="container">
+    <tr>
+      <td>
+        <div class="header">
+          <h1>Activity Summary</h1>
+          <p><%= @activity_summary.period_start.strftime('%B %d') %> &mdash; <%= @activity_summary.period_end.strftime('%B %d, %Y') %></p>
+        </div>
+
+        <table class="stats-grid">
+          <tr>
+            <td class="stat-card">
+              <p class="label">Total Actions</p>
+              <p class="value"><%= @activity_summary.summary_data['total_activity'] || 0 %></p>
+            </td>
+            <td class="stat-card">
+              <p class="label" style="color: #4a90e2;">Messages</p>
+              <p class="value"><%= @activity_summary.summary_data['message_count'] %></p>
+            </td>
+          </tr>
+          <tr>
+            <td class="stat-card">
+              <p class="label" style="color: #50e3c2;">New Topics</p>
+              <p class="value"><%= @activity_summary.summary_data['new_topics'] %></p>
+            </td>
+            <td class="stat-card">
+              <p class="label" style="color: #9013fe;">New Members</p>
+              <p class="value"><%= @activity_summary.summary_data['new_members'] %></p>
+            </td>
+          </tr>
+        </table>
+
+        <h2 class="section-title">Group Activity</h2>
+        <table class="group-summary-table">
+          <% (@activity_summary.summary_data['group_summary'] || []).each do |group| %>
+            <tr>
+              <td>
+                <p class="group-name"><%= group['name'] %></p>
+                <p style="font-size: 14px; color: #666;">
+                  <%= group['new_messages'] %> new messages, <%= group['new_topics'] %> new topics
+                </p>
+              </td>
+            </tr>
+          <% end %>
+        </table>
+
+        <h2 class="section-title">Top Contributors</h2>
+        <table class="contributors-table">
+          <% contributors = @activity_summary.summary_data['top_contributers'] || @activity_summary.summary_data['top_contributors'] || [] %>
+          <% total_msgs = @activity_summary.summary_data['message_count'].to_f %>
+          <% contributors.each do |contributor| %>
+            <% percentage = total_msgs > 0 ? (contributor['count'].to_f / total_msgs * 100).round : 0 %>
+            <tr>
+              <td>
+                <p class="contributor-name"><%= contributor['name'] %></p>
+                <p style="font-size: 12px; color: #888;"><%= contributor['count'] %> messages</p>
+                <div class="progress-bar-container" style="margin-top: 5px;">
+                  <div class="progress-bar" style="width: <%= percentage %>%;"></div>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </table>
+
+        <div style="text-align: center; padding-top: 20px; border-top: 1px solid #eee; font-size: 12px; color: #999;">
+          <p>Thanks,</p>
+          <p>The ActiveStudy Team</p>
+        </div>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

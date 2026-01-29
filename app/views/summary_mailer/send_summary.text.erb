@@ -1,0 +1,32 @@
+Hi <%= @user.username %>,
+
+Here is your activity summary for <%= @activity_summary.period_start.strftime('%B %d') %> - <%= @activity_summary.period_end.strftime('%B %d, %Y') %>.
+
+---
+KEY METRICS
+---
+- Total Actions: <%= @activity_summary.summary_data['total_activity'] || 0 %>
+- Messages: <%= @activity_summary.summary_data['message_count'] %>
+- New Topics: <%= @activity_summary.summary_data['new_topics'] %>
+- New Members: <%= @activity_summary.summary_data['new_members'] %>
+
+---
+GROUP ACTIVITY
+---
+<% (@activity_summary.summary_data['group_summary'] || []).each do |group| %>
+<%= group['name'] %>
+- New Messages: <%= group['new_messages'] %>
+- New Topics: <%= group['new_topics'] %>
+<% end %>
+
+---
+TOP CONTRIBUTORS
+---
+<% contributors = @activity_summary.summary_data['top_contributers'] || @activity_summary.summary_data['top_contributors'] || [] %>
+<% contributors.each do |contributor| %>
+<%= contributor['username'] %>: <%= contributor['count'] %> messages
+<% end %>
+
+
+Thanks,
+The ActiveStudy Team

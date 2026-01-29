@@ -7,7 +7,7 @@ image: active_study
 # Deploy to these servers.
 servers:
   web:
-    - 192.168.0.1
+    - activestudy-prod
   # job:
   #   hosts:
   #     - 192.168.0.1
@@ -20,9 +20,9 @@ servers:
 #
 # Don't use this when deploying to multiple web servers (then you have to terminate SSL at your load balancer).
 #
-# proxy:
-#   ssl: true
-#   host: app.example.com
+#proxy:
+#  ssl: true
+#  host: as.anishkn.com.np
 
 # Where you keep your container images.
 registry:
@@ -40,10 +40,16 @@ registry:
 env:
   secret:
     - RAILS_MASTER_KEY
+    - ACTIVE_STUDY_DATABASE_PASSWORD
   clear:
     # Run the Solid Queue Supervisor inside the web server's Puma process to do jobs.
     # When you start using multiple servers, you should split out job processing to a dedicated machine.
     SOLID_QUEUE_IN_PUMA: true
+
+    # Set the database host. Use the IP of the database server or service name.
+    # If the database is on the same host but different container, use its IP.
+    # DB_HOST: 20.205.137.1
+    DB_HOST: active_study-db
 
     # Set number of processes dedicated to Solid Queue (default: 1)
     # JOB_CONCURRENCY: 3
@@ -91,26 +97,24 @@ builder:
   #   - RAILS_MASTER_KEY
 
 # Use a different ssh user than root
-# ssh:
-#   user: app
+ssh:
+  user: anishkn
 
 # Use accessory services (secrets come from .kamal/secrets).
-# accessories:
-#   db:
-#     image: mysql:8.0
-#     host: 192.168.0.2
-#     # Change to 3306 to expose port to the world instead of just local network.
-#     port: "127.0.0.1:3306:3306"
-#     env:
-#       clear:
-#         MYSQL_ROOT_HOST: '%'
-#       secret:
-#         - MYSQL_ROOT_PASSWORD
-#     files:
-#       - config/mysql/production.cnf:/etc/mysql/my.cnf
-#       - db/production.sql:/docker-entrypoint-initdb.d/setup.sql
-#     directories:
-#       - data:/var/lib/mysql
+accessories:
+  db:
+    image: postgres:16
+    host: activestudy-prod
+    port: 5432
+    env:
+      clear:
+        POSTGRES_USER: active_study
+        POSTGRES_DB: active_study_production
+        DB_HOST: active_study-db
+      secret:
+        - POSTGRES_PASSWORD
+    directories:
+      - data:/var/lib/postgresql/data
 #   redis:
 #     image: valkey/valkey:8
 #     host: 192.168.0.2
