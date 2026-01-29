@@ -26,6 +26,6 @@ class MembershipsController < ApplicationController
   def set_study_group
     @study_group = StudyGroup.find(params[:study_group_id])
   rescue ActiveRecord::RecordNotFound
-    redirect_to @study_group, alert: "Study Group does not exist!"
+    redirect_to dashboard_index_path, alert: "Study Group does not exist!"
   end
 end

@@ -25,13 +25,15 @@ class MessagesController < ApplicationController
     @study_group = StudyGroup.find(params[:study_group_id])
     @topic = @study_group.topics.find(params[:topic_id])
   rescue ActiveRecord::RecordNotFound
-    redirect_to @study_group, alert: "Topic does not exist!"
-  rescue Exception
-    redirect_to root_path, alert: "Something went wrong!"
+    if @study_group
+      redirect_to @study_group, alert: "Topic does not exist!"
+    else
+      redirect_to dashboard_index_path, alert: "Study group does not exist!"
+    end
   end
 
   def message_params
-    params.expect(message: [ :content, files: [] ])
+    params.expect(message: [:content, files: []])
   end
 
   def authorize_member!
@@ -43,7 +45,7 @@ class MessagesController < ApplicationController
   def broadcast_message
     Turbo::StreamsChannel.broadcast_append_to(
       "topic_#{@topic.id}",
-      target:  "messages",
+      target: "messages",
       partial: "messages/message",
       locals: { message: @message }
     )
