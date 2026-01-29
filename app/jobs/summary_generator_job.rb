@@ -13,12 +13,15 @@ class SummaryGeneratorJob < ApplicationJob
 
       next if summary["total_activity"].zero?
 
-      ActivitySummary.create!(
+      activity_summary = ActivitySummary.create!(
         user: user,
         period_start: period_start,
         period_end: period_end,
         summary_data: summary
       )
+
+      SummaryMailer.send_summary(user, activity_summary).deliver_later if period == :weekly
+
     end
   end
 
@@ -27,9 +30,9 @@ class SummaryGeneratorJob < ApplicationJob
   def calculate_period(period)
     case period
     when :daily
-      [ 1.day.ago.beginning_of_day, 1.day.ago.end_of_day ]
+      [ 1.day.ago.beginning_of_day, Time.current ]
     when :weekly
-      [ 1.week.ago.beginning_of_week, 1.week.ago.end_of_week ]
+      [ 1.week.ago.beginning_of_week, Time.current ]
     else
       [ 1.day.ago.beginning_of_day, Time.current ]
     end
