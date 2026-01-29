@@ -1,4 +1,21 @@
+require "sidekiq/web"
+
 Rails.application.routes.draw do
+  get "dashboard/index"
+  devise_for :users, controllers: { registrations: "users/registrations", sessions: "users/sessions", omniauth_callbacks: "users/omniauth_callbacks"  }
+
+  resources :study_groups do
+    resources :memberships, only: [ :create, :destroy ]
+    resources :topics do
+      resources :messages, only: [ :create ]
+      resources :files, only: [ :index ]
+    end
+    get "files", to: "files#study_group_files", as: :all_files
+  end
+
+  get "join/:code", to: "invites#show", as: :join_invite
+  resources :summaries, only: [ :index, :show ]
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -10,5 +27,7 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # Defines the root path route ("/")
-  # root "posts#index"
+  root "dashboard#index"
+  mount ActionCable.server => "/cable"
+  mount Sidekiq::Web => "/sidekiq"
 end

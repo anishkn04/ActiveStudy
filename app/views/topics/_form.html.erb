@@ -1,0 +1,48 @@
+<%= form_with(model: [@study_group, @topic], local: true) do |form| %>
+  <% if @topic.errors.any? %>
+    <div class="mb-6 bg-red-50 border-2 border-red-200 rounded-lg p-3 md:p-4">
+      <h2 class="text-base md:text-lg font-semibold text-red-800 mb-3">
+        <%= pluralize(@topic.errors.count, "error") %> prohibited this topic from being saved:
+      </h2>
+      <ul class="space-y-2">
+        <% @topic.errors.full_messages.each do |message| %>
+          <li class="text-sm md:text-base text-red-700"><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="space-y-4">
+    <!-- Title Field -->
+    <div>
+      <%= form.label :title, class: "block text-xs md:text-sm font-semibold text-gray-900 mb-2" %>
+      <%= form.text_field :title,
+          class: "w-full px-3 md:px-4 py-2 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-[var(--active-red)] transition-colors text-sm",
+          placeholder: "Enter topic title" %>
+    </div>
+
+    <!-- Description Field -->
+    <div>
+      <%= form.label :description, class: "block text-xs md:text-sm font-semibold text-gray-900 mb-2" %>
+      <%= form.text_area :description,
+          class: "w-full px-3 md:px-4 py-2 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-[var(--active-red)] transition-colors resize-none text-sm",
+          rows: 5,
+          placeholder: "Describe what this topic is about (optional)" %>
+      <p class="text-xs text-gray-600 mt-1">Provide context or questions for discussion</p>
+    </div>
+
+    <!-- Attached files -->
+    <div>
+      <%= form.label :files, class: "block text-xs md:text-sm font-semibold text-gray-900 mb-2" %>
+      <%= form.file_field :files, multiple: true, class: "file:mr-2 md:file:mr-4 file:rounded-xl file:border-0 file:bg-red-50 file:px-2 md:file:px-4 file:py-2 file:text-xs md:file:text-sm file:font-semibold file:text-red-700 hover:file:bg-red-100 cursor-pointer"%>
+    </div>
+  </div>
+
+  <!-- Form Actions -->
+  <div class="flex flex-col xs:flex-row gap-3 mt-8">
+    <%= form.submit class: "button-base button-primary text-center" %>
+    <%= link_to "Cancel",
+        @topic.persisted? ? study_group_topic_path(@study_group, @topic) : study_group_path(@study_group),
+        class: "button-base button-outline text-center" %>
+  </div>
+<% end %>

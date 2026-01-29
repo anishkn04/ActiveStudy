@@ -1,0 +1,49 @@
+<div class="bg-white rounded-xl shadow-lg overflow-visible hover:shadow-xl transition-shadow duration-300 border border-gray-200 hover:border-(--active-red) flex flex-col h-full">
+  <!-- Card Header -->
+  <div data-controller="clipboard" class="p-6 flex-1">
+    <div class="flex items-start justify-between mb-3">
+      <h3 class="text-xl font-bold text-gray-900 flex-1 line-clamp-2"><%= study_group.name %></h3>
+      <% if study_group.is_public %>
+        <span class="ml-2 shrink-0 inline-flex items-center px-2 py-1 rounded-md bg-green-50 text-xs font-medium text-green-700">
+          Public
+        </span>
+      <% else %>
+        <span class="ml-2 shrink-0 inline-flex items-center px-2 py-1 rounded-md bg-gray-50 text-xs font-medium text-gray-700">
+          Private
+        </span>
+      <% end %>
+    </div>
+    <div class="flex items-center gap-2 mb-4 relative">
+      <span data-clipboard-target="code" data-action="click->clipboard#copy mouseenter->clipboard#showInfo mouseleave->clipboard#hideInfo" class="inline-flex items-center cursor-pointer px-2.5 py-1 rounded-md bg-gray-100 text-xs font-mono font-medium text-gray-700">
+        <%= study_group.invite_code %>
+      </span>
+      <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-gray-100 text-xs font-mono font-medium text-gray-700">
+        <%= study_group.owner.username %>
+      </span>
+      <span class="inline-flex items-center text-xs text-gray-500">
+        <%= study_group.members.count %>
+      </span>
+      <div data-clipboard-target="disclaimer" class="absolute hidden top-20 -left-8 bg-gray-600 opacity-50 p-1 rounded text-white">Click
+        to copy to clipboard.
+      </div>
+    </div>
+
+    <% if study_group.description.present? %>
+      <p class="text-gray-600 text-sm line-clamp-3 mb-4"><%= study_group.description %></p>
+    <% else %>
+      <p class="text-gray-400 text-sm italic mb-4">No description provided</p>
+    <% end %>
+  </div>
+
+  <!-- Card Footer -->
+  <div class="p-4 bg-gray-50 border-t border-gray-100 flex gap-2 rounded-b-xl">
+    <%= link_to study_group, class: "button-base button-outline flex-1 text-center" do %>
+      <span>View</span>
+    <% end %>
+    <% unless current_user.member_of?(study_group) %>
+      <%= link_to study_group_memberships_path(study_group), data: { turbo_method: :post }, class: "button-base button-primary flex-1 text-center" do %>
+        <span>Join</span>
+      <% end %>
+    <% end %>
+  </div>
+</div>

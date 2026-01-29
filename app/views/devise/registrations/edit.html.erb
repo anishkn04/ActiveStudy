@@ -1,0 +1,42 @@
+<div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-md w-full">
+    <div class="bg-white rounded-2xl shadow-xl p-8 space-y-6">
+      <!-- Header -->
+      <div class="text-center">
+        <h2 class="text-3xl font-bold text-gray-900">Edit your profile</h2>
+        <p class="mt-2 text-sm text-gray-600">Update your account information</p>
+      </div>
+
+      <!-- Pending Reconfirmation Notice -->
+      <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+        <div class="bg-blue-50 border-l-4 border-blue-400 p-4 rounded">
+          <p class="text-sm text-blue-700">
+            Waiting for confirmation for: <strong><%= resource.unconfirmed_email %></strong>
+          </p>
+        </div>
+      <% end %>
+
+      <% action = :put %>
+      <%= render "form", action: action %>
+
+      <!-- Delete Account Section -->
+      <div class="bg-red-50 border-2 border-red-200 rounded-lg p-4">
+        <h3 class="font-semibold text-red-900 mb-2">Delete your account</h3>
+        <p class="text-sm text-red-700 mb-4">Once you delete your account, there is no going back.</p>
+        <%= button_to "Delete my account",
+            registration_path(resource_name),
+            data: { confirm: "Are you sure? This action cannot be undone.", turbo_confirm: "Are you sure? This action cannot be undone." },
+            method: :delete,
+            class: "w-full button-base button-primary" %>
+      </div>
+
+      <!-- Navigation Links -->
+      <div class="text-center space-y-3 pt-4">
+        <%= link_to root_path, class: "text-(--active-red) hover:text-(--active-red-hover) font-medium transition-colors group flex" do %>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-2 transform group-hover:-translate-x-1 transition-transform" height="16px" viewBox="0 -960 960 960" width="16px" fill="#364153"><path d="M624-96 240-480l384-384 68 68-316 316 316 316-68 68Z"/></svg>
+          Back to Dashboard
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
