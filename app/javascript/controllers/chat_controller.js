@@ -10,6 +10,7 @@ export default class extends Controller {
         this.scrollToBottom()
         this.observeNewMessages()
         this.subscribeToChannel()
+        this.styleMessages()
     }
 
     disconnect() {
@@ -40,9 +41,38 @@ export default class extends Controller {
     observeNewMessages() {
         const observer = new MutationObserver(() => {
             this.scrollToBottom()
+            this.styleMessages()
         })
 
         observer.observe(this.messagesTarget, {childList: true})
+    }
+
+    styleMessages() {
+        const currentUserId = this.messagesTarget.dataset.currentUserId
+        const messages = this.messagesTarget.querySelectorAll('.message-item')
+
+        messages.forEach(message => {
+            const messageUserId = message.dataset.userId
+            const isCurrentUser = messageUserId === currentUserId
+
+            if (isCurrentUser) {
+                message.classList.add('flex-row-reverse', 'space-x-reverse')
+                message.querySelector('.message-avatar').className = 'message-avatar w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-semibold flex-shrink-0'
+                message.querySelector('.message-content').classList.add('flex', 'flex-col', 'items-end')
+                message.querySelector('.message-username').className = 'message-username font-semibold text-blue-600'
+                message.querySelector('.message-username').textContent = 'You'
+
+                const bubble = message.querySelector('.message-bubble')
+                if (bubble) {
+                    bubble.className = 'message-bubble bg-blue-500 text-white rounded-lg px-4 py-2 mt-1 max-w-[80%] rounded-tr-none'
+                }
+
+                const files = message.querySelector('.message-files')
+                if (files) {
+                    files.classList.add('self-end')
+                }
+            }
+        })
     }
 
     scrollToBottom() {
