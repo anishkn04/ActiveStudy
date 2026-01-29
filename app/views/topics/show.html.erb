@@ -48,6 +48,7 @@
     <!-- Messages Container -->
     <div class="flex-1 overflow-y-auto px-2 sm:px-6 py-4 space-y-4 -mx-2 sm:-mx-6"
          data-chat-target="messages"
+         data-current-user-id="<%= current_user.id %>"
          id="messages">
       <%= turbo_stream_from "topic_#{@topic.id}" %>
       <%= render @messages %>
