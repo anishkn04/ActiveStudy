@@ -1,24 +1,15 @@
-# README
+# ActiveStudy
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+ActiveStudy is a Ruby on Rails web application designed to help users manage and participate in study groups.
 
-Things you may want to cover:
+**Core Features:**
+* Create and manage study groups and topics
+* Member management with owner and admin roles
+* Built-in messaging system for group communication
+* Weekly summary notifications via email
+* Fully responsive design for mobile and desktop access
 
-* Ruby version
-
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+**Technical Stack:**
+* Framework: Ruby on Rails
+* Database: PostgreSQL
+* Deployment: Containerized (Docker/Kamal)
