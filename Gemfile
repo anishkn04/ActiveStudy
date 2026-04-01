@@ -72,8 +72,8 @@ gem "omniauth-rails_csrf_protection", "~> 0.1.2"
 
 gem "omniauth", "~> 1.4"
 
-gem "redis", "~> 5.4"
-
+gem "redis", "~> 5.0"
+gem "redis-client", "0.28.0"
 
 gem "omniauth-google-oauth2", "~> 0.7.0"
 
