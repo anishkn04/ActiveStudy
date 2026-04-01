@@ -464,7 +464,6 @@ DEPENDENCIES
   pundit (~> 2.5)
   rails (~> 8.1.2)
   redis (~> 5.4)
-  redis-client (= 0.28.0)
   rubocop
   rubocop-rails-omakase
   sidekiq (~> 7.3)
